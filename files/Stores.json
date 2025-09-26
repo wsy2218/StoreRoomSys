@@ -1,0 +1,22 @@
+[
+  {
+    "StoreNo": 1,
+    "StoreName": "01号仓库"
+  },
+  {
+    "StoreNo": 2,
+    "StoreName": "02号仓库"
+  },
+  {
+    "StoreNo": 3,
+    "StoreName": "03号仓库"
+  },
+  {
+    "StoreNo": 4,
+    "StoreName": "04号仓库"
+  },
+  {
+    "StoreNo": 5,
+    "StoreName": "05号仓库"
+  }
+]

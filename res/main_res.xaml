@@ -1,0 +1,297 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:models="clr-namespace:StoreRoomSys.Models"
+                    xmlns:vm="clr-namespace:StoreRoomSys.ViewModels"
+                    >
+
+
+    <Style TargetType="Border" x:Key="borderStyle_Panel">
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BorderBrush" Value="LightGray"/>
+        <Setter Property="Background" Value="#FF186683"/>
+        <Setter Property="Margin" Value="15"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="#FF27323A" Direction="90" ShadowDepth="0" BlurRadius="20"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="btnExitStyle" TargetType="Button">
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Width" Value="70"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="LightGray"/>
+        <Setter Property="BorderBrush" Value="LightGray"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="Margin" Value="0,5,10,0"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Padding" Value="10,3"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="20">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="Red"/>
+                            <Setter Property="Background" Value="#FF186683"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <DataTemplate x:Key="statisticsDT" DataType="{x:Type vm:StatisticsItems}">
+        <Border x:Name="br" Margin="10,5" Width="180" Height="40" BorderThickness="1" BorderBrush="#FF698892" CornerRadius="5" Padding="3">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,5">
+                <TextBlock Text="{Binding ItemNote}" Foreground="LightGray" FontSize="16"/>
+                <TextBlock x:Name="tbValue" Text="{Binding ItemValue}" Foreground="White" FontSize="18" FontWeight="Black" Margin="20,0"/>
+            </StackPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding ItemState}" Value="0">
+                <Setter TargetName="br" Property="BorderBrush" Value="#FF698892"/>
+                <Setter TargetName="tbValue" Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding ItemState}" Value="1">
+                <Setter TargetName="br" Property="BorderBrush" Value="Lime"/>
+                <Setter TargetName="tbValue" Property="Foreground" Value="Lime"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding ItemState}" Value="2">
+                <Setter TargetName="br" Property="BorderBrush" Value="OrangeRed"/>
+                <Setter TargetName="tbValue" Property="Foreground" Value="OrangeRed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding ItemState}" Value="3">
+                <Setter TargetName="br" Property="BorderBrush" Value="#FF23A7AC"/>
+                <Setter TargetName="tbValue" Property="Foreground" Value="#FF23A7AC"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding ItemState}" Value="4">
+                <Setter TargetName="br" Property="BorderBrush" Value="Orange"/>
+                <Setter TargetName="tbValue" Property="Foreground" Value="Orange"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+    <Style TargetType="Path" x:Key="titlePath">
+        <Setter Property="Data" Value="M-1,-1 10,40 180,40 190,-1"/>
+        <Setter Property="Stroke" Value="LightGray"/>
+        <Setter Property="StrokeThickness" Value="2"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Fill" Value="#FF233B48"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="#FF364750" Direction="90" ShadowDepth="0"  BlurRadius="20"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="TextBlock" x:Key="titleStyle">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="top"/>
+        <Setter Property="Margin" Value="0,8"/>
+    </Style>
+
+    <DataTemplate x:Key="storeListDT" DataType="{x:Type models:StoreInfo}">
+        <TextBlock x:Name="tb" Text="{Binding StoreName}" Foreground="Silver" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor,AncestorType=ListBoxItem},Path=IsMouseOver}" Value="True">
+                <Setter Property="Foreground" TargetName="tb" Value="White"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor,AncestorType=ListBoxItem},Path=IsSelected}" Value="True">
+                <Setter Property="Foreground" TargetName="tb" Value="DarkOrange"/>
+                <Setter Property="FontWeight" TargetName="tb" Value="Bold"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <Style TargetType="ListBoxItem" x:Key="lbItemStyle">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="br" Margin="8,0" Width="100" Height="30"  BorderThickness="1" BorderBrush="LightGray" CornerRadius="15" Padding="0">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" TargetName="br" Value="#FF338DB9" />
+                            <Setter Property="BorderBrush" TargetName="br" Value="White" />
+                            <Setter Property="BorderThickness" TargetName="br" Value="2" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" TargetName="br" Value="#FF338DB9" />
+                            <Setter Property="BorderBrush" TargetName="br" Value="White" />
+                            <Setter Property="BorderThickness" TargetName="br" Value="2" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <DataTemplate x:Key="lvThDataItemDT" DataType="{x:Type vm:THDataInfo}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition  Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Vertical" Margin="20,15">
+                <TextBlock Text="{Binding StRoomName}" Foreground="WhiteSmoke" FontSize="18" FontWeight="Bold"/>
+                <Line Stroke="White" StrokeThickness="2" X1="0" X2="40" Y1="5" Y2="5"/>
+            </StackPanel>
+            <TextBlock x:Name="imgLight" Text="&#xe649;" FontFamily="/Zhaoxi.StoreHouseIntelligentSystem;component/res/#iconfont" Foreground="Orange" FontSize="30" FontWeight="Bold" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" Margin="20,10,20,0"/>
+
+            <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="20,10">
+                <TextBlock x:Name="imgT" Text="&#xe660;" FontFamily="/Zhaoxi.StoreHouseIntelligentSystem;component/res/#iconfont" Foreground="White" FontSize="36" FontWeight="Bold"/>
+                <StackPanel Margin="5,0">
+                    <TextBlock x:Name="noteT" Text="温度" FontSize="14" Foreground="LightGray"/>
+                    <TextBlock x:Name="noteT1" Text="Temperature" FontSize="12" Foreground="LightGray" Margin="0,3"/>
+                </StackPanel>
+            </StackPanel>
+            <TextBlock x:Name="valueT" Text="{Binding Temperature,StringFormat={}{0:N1}}" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="30" Foreground="White" FontFamily="Franklin Gothic Demi"/>
+            <TextBlock x:Name="unitT" Text="℃" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="16" Foreground="LightGray" FontFamily="Franklin Gothic Demi"/>
+
+            <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="20,8">
+                <TextBlock x:Name="imgH" Text="&#xe642;" FontFamily="/Zhaoxi.StoreHouseIntelligentSystem;component/res/#iconfont" Foreground="White" FontSize="36" FontWeight="Bold"/>
+                <StackPanel Margin="5,0">
+                    <TextBlock x:Name="noteH" Text="湿度" FontSize="14" Foreground="LightGray"/>
+                    <TextBlock x:Name="noteH1" Text="Humidity" FontSize="12" Foreground="LightGray" Margin="0,3"/>
+                </StackPanel>
+            </StackPanel>
+            <TextBlock x:Name="valueH" Text="{Binding Humidity}" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="30" Foreground="White" FontFamily="Franklin Gothic Demi"/>
+            <TextBlock x:Name="unitH" Text="%" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="16" Foreground="LightGray" FontFamily="Franklin Gothic Demi"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding State}" Value="1">
+                <Setter Property="Visibility" TargetName="imgLight" Value="Collapsed"/>
+                <Setter Property="Foreground" TargetName="imgT" Value="White"/>
+                <Setter Property="Foreground" TargetName="noteT" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="noteT1" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="valueT" Value="White"/>
+                <Setter Property="Foreground" TargetName="unitT" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="imgH" Value="White"/>
+                <Setter Property="Foreground" TargetName="noteH" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="noteH1" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="valueH" Value="White"/>
+                <Setter Property="Foreground" TargetName="unitH" Value="LightGray"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding State}" Value="2">
+                <Setter Property="Visibility" TargetName="imgLight" Value="Visible"/>
+                <Setter Property="Foreground" TargetName="imgT" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="noteT" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="noteT1" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="valueT" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="unitT" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="imgH" Value="White"/>
+                <Setter Property="Foreground" TargetName="noteH" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="noteH1" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="valueH" Value="White"/>
+                <Setter Property="Foreground" TargetName="unitH" Value="LightGray"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding State}" Value="3">
+                <Setter Property="Visibility" TargetName="imgLight" Value="Visible"/>
+                <Setter Property="Foreground" TargetName="imgT" Value="White"/>
+                <Setter Property="Foreground" TargetName="noteT" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="noteT1" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="valueT" Value="White"/>
+                <Setter Property="Foreground" TargetName="unitT" Value="LightGray"/>
+                <Setter Property="Foreground" TargetName="imgH" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="noteH" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="noteH1" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="valueH" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="unitH" Value="DarkOrange"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding State}" Value="4">
+                <Setter Property="Visibility" TargetName="imgLight" Value="Visible"/>
+                <Setter Property="Foreground" TargetName="imgT" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="noteT" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="noteT1" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="valueT" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="unitT" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="imgH" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="noteH" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="noteH1" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="valueH" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="unitH" Value="DarkOrange"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <Style TargetType="ListViewItem" x:Key="lvItemStyle">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <Grid Margin="6,8">
+                        <Path x:Name="path_br" Data="M10,1 300,1 310,11 310,171 300,181  10,181 0,171 0,11 z" Stroke="#FF6F7B83" StrokeThickness="1">
+                            <Path.Effect>
+                                <DropShadowEffect ShadowDepth="0" BlurRadius="20" Direction="90" Color="#FF062336"/>
+                            </Path.Effect>
+                        </Path>
+                        <ContentPresenter VerticalAlignment="Top"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Fill" TargetName="path_br" Value="#FF338DB2" />
+                            <Setter Property="Stroke" TargetName="path_br" Value="lightgray" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="ListView" x:Key="lvStyle">
+        <Setter Property="Margin" Value="10,20,10,10"/>
+        <Setter Property="Background" Value="#FF124A6A"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="ItemTemplate" Value="{StaticResource lvThDataItemDT}"/>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource lvItemStyle}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="8,10"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListView">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="LightGray" BorderThickness="{TemplateBinding BorderThickness}" Padding="3,5" SnapsToDevicePixels="True" CornerRadius="3">
+                        <ScrollViewer  Focusable="False" Padding="{TemplateBinding Padding}">
+                            <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                        </ScrollViewer>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <DataTemplate x:Key="logListDT" DataType="{x:Type models:AlarmLogInfo}">
+        <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="el" Width="8" Height="8" Fill="DarkOrange" Margin="0,5"/>
+            <TextBlock x:Name="tbTime" Text="{Binding AlarmTime,StringFormat={}{0:HH:mm:ss}}" Foreground="DarkOrange" FontSize="13" FontWeight="Bold" Margin="10,5"/>
+            <TextBlock x:Name="tbRoom" Text="{Binding RoomName}" Foreground="DarkOrange" FontSize="13" FontWeight="Bold" Margin="5"/>
+            <TextBlock x:Name="tbMsg" Text="{Binding LogMsg}" Foreground="DarkOrange" FontSize="13" FontWeight="Bold" Margin="5"/>
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsAlarm}" Value="True">
+                <Setter Property="Fill" TargetName="el" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="tbTime" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="tbRoom" Value="DarkOrange"/>
+                <Setter Property="Foreground" TargetName="tbMsg" Value="DarkOrange"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsAlarm}" Value="False">
+                <Setter Property="Fill" TargetName="el" Value="LightGreen"/>
+                <Setter Property="Foreground" TargetName="tbTime" Value="LightGreen"/>
+                <Setter Property="Foreground" TargetName="tbRoom" Value="LightGreen"/>
+                <Setter Property="Foreground" TargetName="tbMsg" Value="LightGreen"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+
+</ResourceDictionary>

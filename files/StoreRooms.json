@@ -1,0 +1,218 @@
+[
+  {
+    "StRoomNo": 1101,
+    "StoreNo": 1,
+    "StRoomName": "库房1-101",
+    "RoomState": 1,
+    "SlaveId": 1,
+    "TAddr": 0,
+    "HAddr": 1
+  },
+  {
+    "StRoomNo": 1102,
+    "StoreNo": 1,
+    "StRoomName": "库房1-102",
+    "RoomState": 1,
+    "SlaveId": 1,
+    "TAddr": 2,
+    "HAddr": 3
+  },
+  {
+    "StRoomNo": 1103,
+    "StoreNo": 1,
+    "StRoomName": "库房1-103",
+    "RoomState": 1,
+    "SlaveId": 1,
+    "TAddr": 4,
+    "HAddr": 5
+  },
+  {
+    "StRoomNo": 1104,
+    "StoreNo": 1,
+    "StRoomName": "库房1-104",
+    "RoomState": 1,
+    "SlaveId": 1,
+    "TAddr": 6,
+    "HAddr": 7
+  },
+  {
+    "StRoomNo": 1105,
+    "StoreNo": 1,
+    "StRoomName": "库房1-105",
+    "RoomState": 1,
+    "SlaveId": 1,
+    "TAddr": 8,
+    "HAddr": 9
+  },
+  {
+    "StRoomNo": 1106,
+    "StoreNo": 1,
+    "StRoomName": "库房1-106",
+    "RoomState": 1,
+    "SlaveId": 1,
+    "TAddr": 10,
+    "HAddr": 11
+  },
+  {
+    "StRoomNo": 2101,
+    "StoreNo": 2,
+    "StRoomName": "库房2-101",
+    "RoomState": 1,
+    "SlaveId": 2,
+    "TAddr": 0,
+    "HAddr": 1
+  },
+  {
+    "StRoomNo": 2102,
+    "StoreNo": 2,
+    "StRoomName": "库房2-102",
+    "RoomState": 1,
+    "SlaveId": 2,
+    "TAddr": 2,
+    "HAddr": 3
+  },
+  {
+    "StRoomNo": 2103,
+    "StoreNo": 2,
+    "StRoomName": "库房2-103",
+    "RoomState": 1,
+    "SlaveId": 2,
+    "TAddr": 4,
+    "HAddr": 5
+  },
+  {
+    "StRoomNo": 2104,
+    "StoreNo": 2,
+    "StRoomName": "库房2-104",
+    "RoomState": 1,
+    "SlaveId": 2,
+    "TAddr": 6,
+    "HAddr": 7
+  },
+  {
+    "StRoomNo": 3101,
+    "StoreNo": 3,
+    "StRoomName": "库房3-101",
+    "RoomState": 1,
+    "SlaveId": 3,
+    "TAddr": 0,
+    "HAddr": 1
+  },
+  {
+    "StRoomNo": 3102,
+    "StoreNo": 3,
+    "StRoomName": "库房3-102",
+    "RoomState": 1,
+    "SlaveId": 3,
+    "TAddr": 2,
+    "HAddr": 3
+  },
+  {
+    "StRoomNo": 3103,
+    "StoreNo": 3,
+    "StRoomName": "库房3-103",
+    "RoomState": 1,
+    "SlaveId": 3,
+    "TAddr": 4,
+    "HAddr": 5
+  },
+  {
+    "StRoomNo": 3104,
+    "StoreNo": 3,
+    "StRoomName": "库房3-104",
+    "RoomState": 1,
+    "SlaveId": 3,
+    "TAddr": 6,
+    "HAddr": 7
+  },
+  {
+    "StRoomNo": 3105,
+    "StoreNo": 3,
+    "StRoomName": "库房3-105",
+    "RoomState": 1,
+    "SlaveId": 3,
+    "TAddr": 8,
+    "HAddr": 9
+  },
+  {
+    "StRoomNo": 4101,
+    "StoreNo": 4,
+    "StRoomName": "库房4-101",
+    "RoomState": 1,
+    "SlaveId": 4,
+    "TAddr": 0,
+    "HAddr": 1
+  },
+  {
+    "StRoomNo": 4102,
+    "StoreNo": 4,
+    "StRoomName": "库房4-102",
+    "RoomState": 1,
+    "SlaveId": 4,
+    "TAddr": 2,
+    "HAddr": 3
+  },
+  {
+    "StRoomNo": 4103,
+    "StoreNo": 4,
+    "StRoomName": "库房4-103",
+    "RoomState": 1,
+    "SlaveId": 4,
+    "TAddr": 4,
+    "HAddr": 5
+  },
+  {
+    "StRoomNo": 5101,
+    "StoreNo": 5,
+    "StRoomName": "库房5-101",
+    "RoomState": 1,
+    "SlaveId": 5,
+    "TAddr": 0,
+    "HAddr": 1
+  },
+  {
+    "StRoomNo": 5102,
+    "StoreNo": 5,
+    "StRoomName": "库房5-102",
+    "RoomState": 1,
+    "SlaveId": 5,
+    "TAddr": 2,
+    "HAddr": 3
+  },
+  {
+    "StRoomNo": 5103,
+    "StoreNo": 5,
+    "StRoomName": "库房5-103",
+    "RoomState": 1,
+    "SlaveId": 5,
+    "TAddr": 4,
+    "HAddr": 5
+  },
+  {
+    "StRoomNo": 5104,
+    "StoreNo": 5,
+    "StRoomName": "库房5-104",
+    "RoomState": 1,
+    "SlaveId": 5,
+    "TAddr": 6,
+    "HAddr": 7
+  },
+  {
+    "StRoomNo": 5105,
+    "StoreNo": 5,
+    "StRoomName": "库房5-105",
+    "RoomState": 1,
+    "SlaveId": 5,
+    "TAddr": 8,
+    "HAddr": 9
+  },
+  {
+    "StRoomNo": 5106,
+    "StoreNo": 5,
+    "StRoomName": "库房5-106",
+    "RoomState": 1,
+    "SlaveId": 5,
+    "TAddr": 10,
+    "HAddr": 11
+  }
+]

@@ -1,0 +1,121 @@
+﻿<Window x:Class="StoreRoomSys.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StoreRoomSys"
+        mc:Ignorable="d"
+        xmlns:vm="clr-namespace:StoreRoomSys.ViewModels"
+        xmlns:b="http://schemas.microsoft.com/xaml/behaviors"
+        Title="库房监测系统" Height="450" Width="800">
+
+    <Window.DataContext>
+        <vm:MainViewModels/>
+    </Window.DataContext>
+
+    <Border CornerRadius="5" BorderThickness="1" BorderBrush="Black" MouseLeftButtonDown="Border_MouseLeftButtonDown">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#FF208BAF"/>
+                <GradientStop Offset="1" Color="#FF125875"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Height="70" CornerRadius="5,5,0,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,1" EndPoint="1,1">
+                        <GradientStop Color="#FF1B7498"/>
+                        <GradientStop Color="#FF4AB9DF" Offset="0.35"/>
+                        <GradientStop Color="#FF4AB9DF" Offset="0.60"/>
+                        <GradientStop Color="#FF1B7498" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="240"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                    </StackPanel>
+                    <Grid Grid.Column="1">
+                        <Polygon Points="10,2 500,2 510,10 490,68 480 68 475,63 30,63 25,68 15,68 0,10"  Stroke="#FF337C90" StrokeThickness="4" HorizontalAlignment="Center"/>
+                        <Polygon Points="7,4 493,4 501,11 483,65 478,65 472,60 23,60 18,65 13,65 -1,11" Stroke="#FFB6E9F1" StrokeThickness="3" HorizontalAlignment="Center" Fill="#FF1286B2"/>
+                        <TextBlock Text="朝夕库房环境智能监测中心" Foreground="WhiteSmoke" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,14" FontSize="28" FontWeight="Black"/>
+                    </Grid>
+
+                    <TextBlock Text="{Binding CurDateTime}" Foreground="WhiteSmoke" FontSize="16" FontWeight="Medium" Grid.Column="2" HorizontalAlignment="Right" Margin="0,30,100,5" VerticalAlignment="Bottom"/>
+
+                    <Button Content="退出系统" Grid.Column="2"  Style="{StaticResource btnExitStyle}" Command="{Binding ExitCmd}"/>
+                </Grid>
+            </Border>
+            <Grid DockPanel.Dock="Top" Height="70" Margin="0,10,0,5">
+                <Border BorderThickness="0,2,0,2" BorderBrush="#FFB3B8C3" CornerRadius="5" Background="#FF15536D" Padding="30,2">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="库房总体统计：" FontSize="20" VerticalAlignment="Center" Foreground="White" Margin="0,0,10,0"/>
+                        <ItemsControl ItemsSource="{Binding StatisticsItems}" ItemTemplate="{StaticResource statisticsDT}" >
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <Grid Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource borderStyle_Panel}" >
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" Height="42">
+                            <Path Style="{StaticResource titlePath}"/>
+                            <TextBlock Text="库房温湿度监测" Style="{StaticResource titleStyle}"/>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="30,20,0,5" Height="45">
+                            <TextBlock Text="仓库：" Foreground="Gainsboro" FontSize="18" VerticalAlignment="Center"/>
+                            <ListBox ItemsSource="{Binding StoreList}" Margin="10,2"  ScrollViewer.VerticalScrollBarVisibility="Disabled" Width="900" Background="Transparent" BorderThickness="0" SelectedItem="{Binding SelStore}" ItemTemplate="{StaticResource storeListDT}" ItemContainerStyle="{StaticResource lbItemStyle}">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <b:Interaction.Triggers>
+                                    <b:EventTrigger EventName="SelectionChanged">
+                                        <b:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor,AncestorType=Window},Path=DataContext.SelectStoreCmd}" />
+                                    </b:EventTrigger>
+                                </b:Interaction.Triggers>
+                            </ListBox>
+                        </StackPanel>
+                        <ListView ItemsSource="{Binding CurTHDataList}" Name="lvDataList" Style="{StaticResource lvStyle}">
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" Width="{Binding ElementName=lvDataList,Path=ActualWidth}"/>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+                        </ListView>
+                    </DockPanel>
+                </Border>
+                <Border Grid.Column="1" Margin="0,15,15,15" Style="{StaticResource borderStyle_Panel}">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" Height="42">
+                            <Path Style="{StaticResource titlePath}"/>
+                            <TextBlock Text="库房异常记录" Style="{StaticResource titleStyle}"/>
+                        </Grid>
+                        <ListBox ItemsSource="{Binding AlarmLogList}" Margin="10" ScrollViewer.VerticalScrollBarVisibility="Auto" Background="Transparent" BorderThickness="0" ItemTemplate="{StaticResource logListDT}">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Vertical"/>
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </DockPanel>
+
+    </Border>
+
+</Window>

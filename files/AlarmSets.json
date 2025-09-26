@@ -1,0 +1,37 @@
+[
+  {
+    "StoreNo": 1,
+    "LTValue": 17.0,
+    "HTValue": 29.0,
+    "LHValue": 40,
+    "HHValue": 75
+  },
+  {
+    "StoreNo": 2,
+    "LTValue": 15.0,
+    "HTValue": 30.0,
+    "LHValue": 45,
+    "HHValue": 75
+  },
+  {
+    "StoreNo": 3,
+    "LTValue": 17.0,
+    "HTValue": 34.0,
+    "LHValue": 45,
+    "HHValue": 70
+  },
+  {
+    "StoreNo": 4,
+    "LTValue": 18.0,
+    "HTValue": 32.0,
+    "LHValue": 45,
+    "HHValue": 75
+  },
+  {
+    "StoreNo": 5,
+    "LTValue": 15.0,
+    "HTValue": 28.0,
+    "LHValue": 35,
+    "HHValue": 70
+  }
+]
